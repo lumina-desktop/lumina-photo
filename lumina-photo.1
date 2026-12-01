@@ -1,0 +1,52 @@
+.Dd September 24, 2018
+.Dt LUMINA-PHOTO 1
+.Os @PROJECT_VERSION@
+
+.Sh NAME
+.Nm lumina-photo
+.Nd a graphical utility to open pictures.
+
+.Sh SYNOPSIS
+.Nm
+.Op Ar FILES
+.Nm
+.Ar DIRECTORY
+
+
+.Sh DESCRIPTION
+.Nm
+opens the graphical interface for the image viewer.
+.Pp
+It can open .jpeg, .png, .webp, .gif, .svg, .bmp, .tiff, and more files.
+The formats depend on the installed Qt image format plugins.
+.Pp
+When one file is given, the other images of its directory can be
+reached with the left and right arrow keys.
+When several files are given, exactly these files are shown.
+When a directory is given, the images of the directory are shown.
+.Pp
+The viewer can rotate, crop, and convert images, show their metadata,
+show a filmstrip of the directory, and run a slideshow.
+The metadata panel uses the
+.Xr exiftool 1
+program when it is installed.
+
+.Sh EXAMPLES
+.Pp
+.Dl % lumina-photo Photos/Testing.png
+Opens the interface and shows Testing.png. The other images in Photos
+can be reached with the arrow keys.
+.Dl % lumina-photo Photos/Testing.png Testing2.jpeg
+Opens the interface and shows Testing.png. Testing2.jpeg is the second
+and last image of the list.
+.Dl % lumina-photo Photos
+Opens the interface and shows the first image in Photos.
+
+.Sh FILES
+.Bl -tag -width indent
+.It Pa /usr/local/bin/lumina-photo
+.El
+
+.Sh AUTHORS
+.An Loïc Bartoletti
+.Aq lbartoletti@tuxfamily.org
