@@ -2,6 +2,9 @@
 
 `lumina-photo` is the image viewer of the Lumina Desktop.
 
+
+![](./images/lumina-photo.png)
+
 ## Functions
 
 - Show jpg, png, webp, and gif images. Animated gif images play.
