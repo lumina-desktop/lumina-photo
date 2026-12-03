@@ -34,7 +34,10 @@ int main (int argc, char *argv[])
     }
     // Now start the window
     MainUI W;
-    W.show ();
+    // The arguments are loaded before the window is shown.
+    // Thus the window opens at the size of the image and does not change its size on screen.
     W.loadArguments (args);
+    W.sizeToImage ();
+    W.show ();
     return a.exec ();
 }

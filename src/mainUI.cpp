@@ -25,6 +25,8 @@
 #include <QStatusBar>
 #include <QTimer>
 #include <QInputDialog>
+#include <QLayout>
+#include <QScreen>
 #include <QMessageBox>
 #include <QMimeDatabase>
 #include <QToolButton>
@@ -404,6 +406,33 @@ void MainUI::loadArguments (QStringList args)
         }
     }
     openFiles (imageFiles);
+}
+
+void MainUI::sizeToImage ()
+{
+    if (actualImage.isNull ()) { return; }
+    // The layout of a hidden window is not calculated, so calculate it now
+    ensurePolished ();
+    layout ()->activate ();
+    // The parts of the window around the image: menu bar, toolbar, status bar, panels,
+    // the margins of the central widget, and the frame of the view
+    const QMargins margins = ui->gridLayout->contentsMargins ();
+    const int frame = 2 * ui->photoView->frameWidth ();
+    const QSize aroundImage = size () - centralWidget ()->size ()
+                              + QSize (margins.left () + margins.right () + frame, margins.top () + margins.bottom () + frame);
+    // "Fit to window" keeps a border of 2 pixels on each side of the view (QGraphicsView::fitInView).
+    // With this border added, the image is shown at 100%.
+    const QSize fitBorder (4, 4);
+    const QSize windowSize = actualImage.size () + fitBorder + aroundImage;
+    const QSize screenSize = screen ()->availableGeometry ().size ();
+    if (windowSize.width () >= screenSize.width () || windowSize.height () >= screenSize.height ())
+    {
+        ui->action_Full_Screen->setChecked (true); // triggers fullScreenToggled
+    }
+    else
+    {
+        resize (windowSize);
+    }
 }
 
 void MainUI::dragEnterEvent (QDragEnterEvent *event)
