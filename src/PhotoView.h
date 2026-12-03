@@ -16,6 +16,11 @@ class PhotoView : public QGraphicsView
         double zoomFactor () const; // 1.0 means one image pixel per screen pixel
         void setZoom (double factor); // set an exact zoom factor, the image is then not "fit"
         bool isFitted () const;       // true while the image is shown as "fit to window"
+        double minimumZoom () const;
+        double maximumZoom () const;
+        // The wheel with one modifier key zooms in small steps, with the other it changes the image.
+        // Not swapped: Ctrl is the fine zoom and Alt changes the image. Swapped: the opposite.
+        void setWheelModifiersSwapped (bool swapped);
         void setBackgroundColor (const QColor &color); // an invalid color means the theme color
         // Rotation of the view in degrees clockwise (0, 90, 180, 270). The image data is not changed.
         void setRotation (int degrees);
@@ -43,9 +48,13 @@ class PhotoView : public QGraphicsView
     private:
         const double scaleFactor = 1.25;
         const double invScaleFactor = 1 / 1.25;
+        const double fineScaleFactor = 1.05; // one step of the fine zoom
         const double minZoom = 0.02;
         const double maxZoom = 40.0;
         bool isFit = false;
+        bool wheelModifiersSwapped = false;
+        // Multiplies the zoom by the step. Does nothing when the result is out of the zoom limits.
+        void zoomBy (double step);
         int rotationDegrees = 0;
 
         // Crop state. The mouse has one meaning per mode: view (pan, click), preset (pan), free form (edit rectangle).

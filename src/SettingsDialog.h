@@ -19,6 +19,8 @@
 //   background-color     color name, key absent means "use the theme color"
 //   filmstrip-position   "bottom" or "top"
 //   slideshow-interval   seconds between slideshow images
+//   swap-wheel-modifiers false: Ctrl and wheel is the fine zoom, Alt and wheel changes the image
+//                        true: Alt and wheel is the fine zoom, Ctrl and wheel changes the image
 class SettingsDialog : public QDialog
 {
     Q_OBJECT
@@ -40,6 +42,7 @@ class SettingsDialog : public QDialog
     QPushButton *colorButton;
     QComboBox *filmstripBox;
     QSpinBox *intervalBox;
+    QCheckBox *swapWheelBox;
 };
 
 #endif

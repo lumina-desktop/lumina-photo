@@ -76,7 +76,9 @@ If the image needs the full width or the full height of the screen, the program 
 | Operation | Result |
 | --- | --- |
 | Turn the wheel | Zoom |
-| Ctrl and turn the wheel | Next or previous image |
+| Ctrl and turn the wheel | Zoom in small steps |
+| Alt and turn the wheel | Next or previous image |
+| Move the slider in the status bar | Zoom |
 | Double-click | Fit to the window, or normal size |
 | Drag, image larger than the window | Move the image in the window |
 | Drag, image fits in the window | Give the image file to a different program |
@@ -84,6 +86,9 @@ If the image needs the full width or the full height of the screen, the program 
 | Drop a file on the image | Open the file |
 | Drop a file on the filmstrip | Copy the file into the open directory |
 | Drag a thumbnail out of the filmstrip | Give the image file to a different program |
+
+The setting "Swap wheel keys" in the Settings dialog exchanges the two keys:
+Alt and the wheel zooms in small steps, Ctrl and the wheel shows the next or previous image.
 
 ## Keyboard
 

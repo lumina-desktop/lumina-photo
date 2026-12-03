@@ -24,6 +24,7 @@
 #include <QString>
 #include <QStringList>
 #include <QSettings>
+#include <QSlider>
 #include <QTimer>
 
 
@@ -123,6 +124,10 @@ private:
     QLabel *positionLabel;
     QLabel *sizeLabel;
     QLabel *zoomLabel;
+    // Zoom slider in the status bar. The scale is logarithmic, thus each step changes
+    // the zoom by the same ratio.
+    QSlider *zoomSlider;
+    const int zoomSliderSteps = 1000;
 
     QStringList mimeTypeFiltersReader;
     QStringList mimeTypeFiltersWriter;
@@ -154,9 +159,10 @@ private slots:
 
     void showCurrent (const QString &path);
     void updateStatus ();
+    void zoomSliderMoved (int position);
 
     void showSettings ();
-    void applySettings (); // background color, filmstrip position, slideshow interval
+    void applySettings (); // background color, filmstrip position, slideshow interval, wheel keys
     void fullScreenToggled (bool enabled);
     void toggleMoviePause ();
     void startDragOut (); // drag the file of the current image to another application

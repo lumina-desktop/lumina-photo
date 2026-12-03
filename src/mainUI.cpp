@@ -34,6 +34,7 @@
 #include <QUrl>
 
 #include <QtPrintSupport>
+#include <cmath>
 
 MainUI::MainUI () : QMainWindow (), ui (new Ui::MainUI ())
 {
@@ -341,6 +342,8 @@ void MainUI::applySettings ()
 
     slideshowTimer.setInterval (qMax (1, settings->value ("slideshow-interval", 1).toInt ()) * 1000);
 
+    ui->photoView->setWheelModifiersSwapped (settings->value ("swap-wheel-modifiers", false).toBool ());
+
     const bool filmstripOnTop =(settings->value ("filmstrip-position", "bottom").toString () == "top");
     const bool filmstripShown = !filmstrip->isHidden ();
     addDockWidget (filmstripOnTop ? Qt::TopDockWidgetArea : Qt::BottomDockWidgetArea, filmstrip);
@@ -513,6 +516,24 @@ void MainUI::setupStatusBar ()
     statusBar ()->addPermanentWidget (positionLabel);
     statusBar ()->addPermanentWidget (sizeLabel);
     statusBar ()->addPermanentWidget (zoomLabel);
+
+    zoomSlider = new QSlider (Qt::Horizontal, this);
+    zoomSlider->setRange (0, zoomSliderSteps);
+    zoomSlider->setFixedWidth (140);
+    zoomSlider->setToolTip (tr ("Zoom"));
+    // The slider must not take the keyboard focus, because the arrow keys change the image
+    zoomSlider->setFocusPolicy (Qt::NoFocus);
+    zoomSlider->setEnabled (false);
+    statusBar ()->addPermanentWidget (zoomSlider);
+    connect (zoomSlider, &QSlider::valueChanged, this, &MainUI::zoomSliderMoved);
+}
+
+void MainUI::zoomSliderMoved (int position)
+{
+    // Position 0 is the minimum zoom, the last position is the maximum zoom
+    const double minimumZoom = ui->photoView->minimumZoom ();
+    const double zoomRange = ui->photoView->maximumZoom () / minimumZoom;
+    ui->photoView->setZoom (minimumZoom * std::pow (zoomRange, double (position) / zoomSliderSteps));
 }
 
 void MainUI::showCurrent (const QString &path)
@@ -560,6 +581,19 @@ void MainUI::updateStatus ()
     }
     sizeLabel->setText (sizeText);
     zoomLabel->setText (zoomText);
+
+    // The slider follows the zoom of the view. The signals are blocked, because a change
+    // of the slider value must not set the zoom again.
+    zoomSlider->setEnabled (!actualImage.isNull ());
+    if (!actualImage.isNull ())
+    {
+        const double minimumZoom = ui->photoView->minimumZoom ();
+        const double zoomRange = ui->photoView->maximumZoom () / minimumZoom;
+        const double position = std::log (ui->photoView->zoomFactor () / minimumZoom) / std::log (zoomRange);
+        zoomSlider->blockSignals (true);
+        zoomSlider->setValue (qRound (position * zoomSliderSteps));
+        zoomSlider->blockSignals (false);
+    }
 }
 
 void MainUI::setupConnections ()

@@ -39,20 +39,38 @@ void PhotoView::setBackgroundColor (const QColor &color)
     viewport ()->update ();
 }
 
-void PhotoView::zoomIn ()
+void PhotoView::zoomBy (double step)
 {
-    if (zoomFactor () * scaleFactor > maxZoom) { return; }
-    scale (scaleFactor, scaleFactor);
+    const double newZoom = zoomFactor () * step;
+    if (newZoom > maxZoom || newZoom < minZoom) { return; }
+    scale (step, step);
     isFit = false;
     emit zoomChanged (zoomFactor ());
 }
 
+void PhotoView::zoomIn ()
+{
+    zoomBy (scaleFactor);
+}
+
 void PhotoView::zoomOut ()
 {
-    if (zoomFactor () * invScaleFactor < minZoom) { return; }
-    scale (invScaleFactor, invScaleFactor);
-    isFit = false;
-    emit zoomChanged (zoomFactor ());
+    zoomBy (invScaleFactor);
+}
+
+double PhotoView::minimumZoom () const
+{
+    return minZoom;
+}
+
+double PhotoView::maximumZoom () const
+{
+    return maxZoom;
+}
+
+void PhotoView::setWheelModifiersSwapped (bool swapped)
+{
+    wheelModifiersSwapped = swapped;
 }
 
 void PhotoView::setRotation (int degrees)
@@ -110,12 +128,22 @@ bool PhotoView::eventFilter (QObject *, QEvent *event)
     if (event->type () == QEvent::Wheel)
     {
         QWheelEvent *wheel_event = static_cast<QWheelEvent *> (event);
-        const int delta = wheel_event->angleDelta ().y ();
+        const Qt::KeyboardModifiers modifiers = wheel_event->modifiers ();
+        int delta = wheel_event->angleDelta ().y ();
+        // Qt changes a vertical wheel turn into a horizontal turn while Alt is held on some platforms
+        if (delta == 0 && modifiers.testFlag (Qt::AltModifier)) { delta = wheel_event->angleDelta ().x (); }
         if (delta == 0) { return false; }
-        if (wheel_event->modifiers () == Qt::ControlModifier)
+        const Qt::KeyboardModifier fineZoomModifier = wheelModifiersSwapped ? Qt::AltModifier : Qt::ControlModifier;
+        const Qt::KeyboardModifier imageModifier = wheelModifiersSwapped ? Qt::ControlModifier : Qt::AltModifier;
+        if (modifiers == imageModifier)
         {
             if (delta > 0) { emit nextImage (); }
             else { emit prevImage (); }
+        }
+        else if (modifiers == fineZoomModifier)
+        {
+            if (delta > 0) { zoomBy (fineScaleFactor); }
+            else { zoomBy (1 / fineScaleFactor); }
         }
         else
         {

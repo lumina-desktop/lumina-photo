@@ -23,6 +23,8 @@ SettingsDialog::SettingsDialog (QSettings *appSettings, QWidget *parent) : QDial
     intervalBox = new QSpinBox (this);
     intervalBox->setRange (1, 3600);
     intervalBox->setSuffix (tr (" s"));
+    swapWheelBox = new QCheckBox (tr ("Alt is the fine zoom, Ctrl changes the image"), this);
+    swapWheelBox->setToolTip (tr ("Default: Ctrl and the wheel is the fine zoom, Alt and the wheel changes the image"));
 
     QDialogButtonBox *buttons = new QDialogButtonBox (QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
 
@@ -31,6 +33,7 @@ SettingsDialog::SettingsDialog (QSettings *appSettings, QWidget *parent) : QDial
     form->addRow (QString (), colorButton);
     form->addRow (tr ("Filmstrip position:"), filmstripBox);
     form->addRow (tr ("Slideshow interval:"), intervalBox);
+    form->addRow (tr ("Swap wheel keys:"), swapWheelBox);
     form->addRow (buttons);
 
     // Current values
@@ -40,6 +43,7 @@ SettingsDialog::SettingsDialog (QSettings *appSettings, QWidget *parent) : QDial
     const int positionIndex = filmstripBox->findData (settings->value ("filmstrip-position", "bottom").toString ());
     filmstripBox->setCurrentIndex (positionIndex < 0 ? 0 : positionIndex);
     intervalBox->setValue (settings->value ("slideshow-interval", 1).toInt ());
+    swapWheelBox->setChecked (settings->value ("swap-wheel-modifiers", false).toBool ());
     updateColorButton ();
 
     connect (themeColorBox, &QCheckBox::toggled, this, &SettingsDialog::updateColorButton);
@@ -78,5 +82,6 @@ void SettingsDialog::accept ()
     }
     settings->setValue ("filmstrip-position", filmstripBox->currentData ().toString ());
     settings->setValue ("slideshow-interval", intervalBox->value ());
+    settings->setValue ("swap-wheel-modifiers", swapWheelBox->isChecked ());
     QDialog::accept ();
 }
