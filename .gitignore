@@ -1,0 +1,85 @@
+
+build/
+build-*/
+
+# I dont know if AI PRs will come into Lumina, but to be proactive, I dont want to have to deal with other peoples coding agent cruft, so I'm adding all the typical crap so it can never get added into a PR.
+# ---------- AI coding agents ----------
+
+# Cross-tool instruction files
+AGENTS.md
+AGENTS.override.md
+.agents/
+.mcp.json
+
+# Claude Code
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# OpenAI Codex
+.codex/
+
+# Gemini CLI
+GEMINI.md
+.gemini/
+.geminiignore
+
+# Cursor
+.cursor/
+.cursorrules
+.cursorignore
+.cursorindexingignore
+
+# Windsurf / Codeium
+.windsurf/
+.windsurfrules
+.codeium/
+.codeiumignore
+
+# GitHub Copilot / VS Code
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.copilot/
+.vscode/mcp.json
+
+# Aider
+.aider*
+
+# Cline / Roo / Kilo
+.clinerules
+.cline/
+.roo/
+.roomodes
+.rooignore
+.kilocode/
+
+# Continue
+.continue/
+.continuerules
+
+# Amazon Q / Kiro
+.amazonq/
+.kiro/
+
+# OpenCode / Crush / Goose / Qwen / Warp
+.opencode/
+opencode.json
+CRUSH.md
+.crush/
+.goosehints
+.goose/
+QWEN.md
+.qwen/
+WARP.md
+.warp/
+
+# Others
+.junie/
+.augment/
+.trae/
+.tabnine/
+.cody/
+.serena/
+.specstory/
+memory-bank/
