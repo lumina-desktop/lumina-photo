@@ -85,7 +85,7 @@ private:
     QString askSaveTarget (const QString &title, const QString &question, const QString &note,
                            const QString &source, const QString &nameSuffix);
 
-    // Crop bar: mode (free form or a preset resolution), portrait, apply, cancel
+    // Crop bar: mode (free form, 1:1, or a preset resolution), portrait, apply, cancel
     void setupCropBar ();
     QSize cropPresetSize () const; // empty for free form
     QToolBar *cropBar;

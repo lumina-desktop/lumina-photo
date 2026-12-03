@@ -338,6 +338,9 @@ QString MainUI::askSaveTarget (const QString &title, const QString &question, co
 }
 
 // ==== CROP ====
+// The crop mode "1:1" has an aspect ratio but no resolution. The cropped pixels are not scaled.
+static const QSize squareRatio (1, 1);
+
 void MainUI::setupCropBar ()
 {
     cropBar = new QToolBar (tr ("Crop"), this);
@@ -350,6 +353,7 @@ void MainUI::setupCropBar ()
 
     cropModeBox = new QComboBox (cropBar);
     cropModeBox->addItem (tr ("Free form"), QSize ());
+    cropModeBox->addItem (tr ("1:1 (Square)"), squareRatio);
     // The 17 fixed resolutions of wallpaper-maker
     const QList<QPair<QSize, QString>> presets = {
         { QSize (1280, 720), tr ("HD") }, { QSize (1366, 768), tr ("WXGA") }, { QSize (1920, 1080), tr ("Full HD") },
@@ -454,7 +458,13 @@ void MainUI::applyCrop ()
     }
 
     QImage result = image.copy (area);
-    if (!presetSize.isEmpty ())
+    if (presetSize == squareRatio)
+    {
+        // The pixels of the image are kept. Rounding can make one side longer, so the shorter side is used.
+        const int side = qMin (area.width (), area.height ());
+        result = image.copy (QRect (area.topLeft (), QSize (side, side)));
+    }
+    else if (!presetSize.isEmpty ())
     {
         result = result.scaled (presetSize, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
     }

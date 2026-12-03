@@ -12,7 +12,8 @@
 - Zoom, move, and rotate the image. Show the image in full screen.
 - Show a filmstrip of the directory. Sort the images by name, date, size, or type.
 - Show a slideshow, or always show the newest image of the directory.
-- Crop an image, or convert an image to a different format.
+- Crop an image: free form, square (1:1), or a display resolution.
+- Convert an image to a different format.
 
 
 ## Necessary Software
