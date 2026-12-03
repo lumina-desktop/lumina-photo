@@ -37,9 +37,23 @@ if [ ! -d "$lumina_dev/lib/cmake/LibLumina" ]; then
     exit 1
 fi
 
+# A build directory keeps the path of the source directory that made it. CMake stops with an
+# error when a different source directory uses the same build directory. In this condition,
+# the option --fresh (CMake 3.24 or later) makes CMake discard the old configuration.
+fresh_option=""
+cache_file="$build_dir/CMakeCache.txt"
+if [ -f "$cache_file" ]; then
+    cache_source_dir=$(sed -n 's/^CMAKE_HOME_DIRECTORY:INTERNAL=//p' "$cache_file")
+    if [ "$cache_source_dir" != "$source_dir" ]; then
+        echo "The build directory $build_dir was made from $cache_source_dir."
+        echo "The script configures it again for $source_dir."
+        fresh_option="--fresh"
+    fi
+fi
+
 # Build the program. This build directory is not the development build directory,
 # thus the install prefix of the development build does not change.
-cmake -S "$source_dir" -B "$build_dir" \
+cmake $fresh_option -S "$source_dir" -B "$build_dir" \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_PREFIX_PATH="$lumina_dev" \
       -DCMAKE_INSTALL_PREFIX="$install_prefix"
