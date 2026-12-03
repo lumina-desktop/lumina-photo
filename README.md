@@ -69,7 +69,7 @@ Each start of the program opens a new window.
 
 Without an image, the window has its default size.
 With an image, the window has the size that shows the image at 100%.
-If the image needs the full width or the full height of the screen, the program starts in full screen.
+If the image needs the full width or the full height of the screen, the program starts with a maximized window.
 
 ## Mouse
 

@@ -42,7 +42,7 @@ class MainUI : public QMainWindow
 
     // Sets the size of the window from the loaded image. Call this before the window is shown.
     // Without an image the default size stays. An image that needs the full width or the
-    // full height of the screen starts full screen.
+    // full height of the screen starts with a maximized window.
     void sizeToImage ();
 
 public slots:

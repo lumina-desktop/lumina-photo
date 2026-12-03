@@ -430,7 +430,8 @@ void MainUI::sizeToImage ()
     const QSize screenSize = screen ()->availableGeometry ().size ();
     if (windowSize.width () >= screenSize.width () || windowSize.height () >= screenSize.height ())
     {
-        ui->action_Full_Screen->setChecked (true); // triggers fullScreenToggled
+        // The window is not shown yet. show () opens it maximized.
+        setWindowState (Qt::WindowMaximized);
     }
     else
     {
