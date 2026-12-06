@@ -5,6 +5,9 @@
 
 ![](./images/lumina-photo.png)
 
+### This requires liblumina @ https://github.com/lumina-desktop/liblumina
+
+
 ## Functions
 
 - Show jpg, png, webp, and gif images. Animated gif images play.
