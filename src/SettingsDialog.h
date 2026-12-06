@@ -21,6 +21,7 @@
 //   slideshow-interval   seconds between slideshow images
 //   swap-wheel-modifiers false: Ctrl and wheel is the fine zoom, Alt and wheel changes the image
 //                        true: Alt and wheel is the fine zoom, Ctrl and wheel changes the image
+//   last-adjustments     text of the edit panel values that were saved most recently (not in this dialog)
 class SettingsDialog : public QDialog
 {
     Q_OBJECT

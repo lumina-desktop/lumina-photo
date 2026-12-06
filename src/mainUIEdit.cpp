@@ -78,9 +78,10 @@ void MainUI::copyDroppedFiles (const QStringList &paths)
 
 QImage MainUI::displayedImage () const
 {
+    const QImage image = adjustmentsActive () ? applyAdjustments (actualImage, editPanel->adjustments ()) : actualImage;
     const int degrees = ui->photoView->rotation ();
-    if (degrees == 0) { return actualImage; }
-    return actualImage.transformed (QTransform ().rotate (degrees));
+    if (degrees == 0) { return image; }
+    return image.transformed (QTransform ().rotate (degrees));
 }
 
 bool MainUI::writeImageFile (const QImage &image, const QString &target, int quality, QString *error)
@@ -194,7 +195,8 @@ void MainUI::saveRotation ()
     // For a jpg the lossless rotation is tried first, so the dialog can say what will happen
     QByteArray losslessJpeg;
     bool isLossless = false;
-    if (isJpeg)
+    // The lossless rotation copies the data of the file. It cannot include the adjustments of the edit panel.
+    if (isJpeg && !adjustmentsActive ())
     {
         QFile file (source);
         if (file.open (QIODevice::ReadOnly))
@@ -211,6 +213,10 @@ void MainUI::saveRotation ()
     if (isJpeg && isLossless)
     {
         note = tr ("The rotation is saved without any loss of quality.");
+    }
+    else if (isJpeg && adjustmentsActive ())
+    {
+        note = tr ("The adjustments of the edit panel are included. The image will be encoded again at high quality.");
     }
     else if (isJpeg)
     {

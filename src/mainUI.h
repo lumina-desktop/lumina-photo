@@ -7,6 +7,7 @@
 #ifndef _LUMINA_PHOTO_MAIN_UI_H
 #define _LUMINA_PHOTO_MAIN_UI_H
 
+#include "EditPanel.h"
 #include "Filmstrip.h"
 #include "MetadataPanel.h"
 #include "PhotoList.h"
@@ -70,9 +71,17 @@ private:
     void openDirectory (const QString &directoryPath);
     bool loadFile (const QString); // simplification for loading files
 
-    // The image as shown: the loaded image with the rotation of the view applied.
-    // Save as, print, convert, and crop work on this image.
+    // The image as shown: the loaded image with the adjustments of the edit panel and the
+    // rotation of the view applied. Save as, print, convert, and crop work on this image.
     QImage displayedImage () const;
+
+    // Edit panel: sliders that change the colors of the image. The adjustments are applied only
+    // while the panel is on. An animation cannot be adjusted.
+    EditPanel *editPanel;
+    QTimer previewTimer; // short delay, so a slider move does not start a calculation for each step
+    bool adjustmentsActive () const;
+    QString adjustmentsPath (const QString &imagePath) const; // the text file of an image
+    void applyAdjustmentsText (const QString &text, const QString &sourceName);
     // Writes through a temporary file, so a failed write never damages an existing file.
     // quality: 0 to 100, or -1 for the default of the format.
     bool writeImageFile (const QImage &image, const QString &target, int quality, QString *error);
@@ -177,6 +186,13 @@ private slots:
     void cropModeChanged ();
     void updateCropSize ();
     void applyCrop ();
+    void editPanelToggled (bool enabled);
+    void updatePreview (); // shows the image with or without the adjustments
+    void saveEditedImage ();
+    void saveAdjustments ();
+    void loadLastAdjustments ();
+    void loadAdjustmentsFile ();
+    void renameCurrent (const QString &newFileName);
     void refreshToggled (bool enabled);
     void slideshowToggled (bool enabled);
     void slideshowStep ();

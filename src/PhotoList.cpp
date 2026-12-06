@@ -161,6 +161,17 @@ void PhotoList::setCurrentPath (const QString &path)
     setCurrentIndex (indexOfPath (path));
 }
 
+void PhotoList::renameCurrent (const QString &newPath)
+{
+    if (index < 0 || index >= entries.count ()) { return; }
+    entries[index] = QFileInfo (newPath);
+    // An explicit list keeps its order. A directory list is sorted, and the new name can have a new position.
+    if (!directoryPath.isEmpty ()) { sortEntries (); }
+    index = indexOfPath (QFileInfo (newPath).absoluteFilePath ());
+    emit listChanged ();
+    emit currentChanged (currentPath ());
+}
+
 void PhotoList::next ()
 {
     // After the last image the list continues with the first image

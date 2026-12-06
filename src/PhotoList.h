@@ -49,6 +49,8 @@ class PhotoList : public QObject
 
     void setCurrentIndex (int index);
     void setCurrentPath (const QString &path);
+    // Call this after the current file was renamed on disk. The entry gets the new path and stays current.
+    void renameCurrent (const QString &newPath);
     // next () and previous () wrap around at the ends of the list
     void next ();
     void previous ();

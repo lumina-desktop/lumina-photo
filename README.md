@@ -14,6 +14,7 @@
 - Show a slideshow, or always show the newest image of the directory.
 - Crop an image: free form, square (1:1), or a display resolution.
 - Convert an image to a different format.
+- Adjust the colors of an image in the edit panel, and rename the image file.
 
 
 ## Necessary Software
@@ -107,11 +108,43 @@ Alt and the wheel zooms in small steps, Ctrl and the wheel shows the next or pre
 | L | Always show the newest image |
 | Ctrl+Left, Ctrl+Right | Rotate left or right |
 | C | Crop |
+| E | Edit panel |
 | Ctrl+E | Convert |
 | Ctrl+O | Open |
 | Ctrl+S | Save as |
 | Ctrl+P | Print |
 | Ctrl+Q | Exit |
+
+## Edit panel
+
+The E key, the pencil button on the toolbar, or "Edit Panel" in the Edit menu moves the edit panel
+into the window from the right edge. The panel is hidden when the program starts.
+
+| Control | Result |
+| --- | --- |
+| Rotate Left, Rotate Right, Save Rotation | The same functions as in the Edit menu |
+| Crop | Starts or stops the crop. The C key does the same. |
+| Contrast, Brightness, Saturation | Change the full image |
+| Warmth | Color temperature. Right makes the image warmer (more red, less blue), left makes it cooler. |
+| Cyan - Red, Magenta - Green, Yellow - Blue | Color balance |
+| Lighten Shadows | Gives more light to all dark areas |
+| Deep Shadows | Gives more light to the darkest areas only |
+| Darken Highlights | Makes bright areas darker |
+| Contrast Correction | Stretches the brightness range automatically. The slider sets how much. |
+| Sharpen | Makes edges sharper |
+| Check box of a row | Switches that adjustment on or off. The value stays, thus you can compare. |
+| Reset | Sets all values back |
+| Save Image... | Saves the image with the adjustments. The default is a new file with `_edited` in its name. |
+| Save Adjustments | Writes the values to a text file with the name of the image and `.txt` (`sunset.jpg.txt`) |
+| Load Last | Applies the values that were saved most recently |
+| Load from File... | Applies the values of an adjustments file |
+| Rename | Type a new file name and press Enter to rename the image file |
+
+- The adjustments are shown only while the panel is open. Close the panel to see the original image.
+- Each image starts with the neutral values. To use the values of one image on a different image,
+  save the adjustments, go to the other image, and select "Load Last".
+- While adjustments are shown, "Save as", print, convert, crop, and "Save Rotation" include them.
+- The adjustments file is a text file with one `key=value` line for each value.
 
 ## License
 

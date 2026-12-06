@@ -65,6 +65,15 @@ MainUI::MainUI () : QMainWindow (), ui (new Ui::MainUI ())
     metadataPanel = new MetadataPanel (this);
     addDockWidget (Qt::RightDockWidgetArea, metadataPanel);
     metadataPanel->hide ();
+    // The edit panel is at the right edge of the window, on the right side of the metadata panel.
+    // It always starts hidden.
+    editPanel = new EditPanel (this);
+    addDockWidget (Qt::RightDockWidgetArea, editPanel);
+    splitDockWidget (metadataPanel, editPanel, Qt::Horizontal);
+    editPanel->hide ();
+    editPanel->setToolActions ({ ui->action_Rotate_Left, ui->action_Rotate_Right, ui->action_Save_Rotation, ui->action_Crop });
+    previewTimer.setSingleShot (true);
+    previewTimer.setInterval (30);
 
     setupOpenWithMenu ();
     setupSortMenu ();
@@ -91,6 +100,8 @@ void MainUI::setupOpenWithMenu ()
     ui->toolBar->addAction (openWithMenu->menuAction ());
     QToolButton *button = qobject_cast<QToolButton *> (ui->toolBar->widgetForAction (openWithMenu->menuAction ()));
     if (button != nullptr) { button->setPopupMode (QToolButton::InstantPopup); }
+    // The toggle of the edit panel is the next button
+    ui->toolBar->addAction (ui->action_Edit_Panel);
 
     // The list depends on the type of the current file, so it is built each time the menu opens
     connect (openWithMenu, &QMenu::aboutToShow, this, &MainUI::fillOpenWithMenu);
@@ -373,6 +384,7 @@ void MainUI::fullScreenToggled (bool enabled)
     statusBar ()->setVisible (!enabled);
     filmstrip->setVisible (!enabled && ui->action_Filmstrip->isChecked ());
     metadataPanel->setVisible (!enabled && ui->action_Metadata->isChecked ());
+    editPanel->slide (!enabled && ui->action_Edit_Panel->isChecked (), false);
     // A crop needs its bar, so entering full screen ends it
     if (enabled) { ui->action_Crop->setChecked (false); }
 }
@@ -561,6 +573,9 @@ void MainUI::showCurrent (const QString &path)
     filmstrip->setCurrentPath (path);
     // During a slideshow only the file facts are shown, so exiftool is not started for every image
     metadataPanel->setFile (path, actualImage.size (), !slideshowTimer.isActive ());
+    // The adjustments belong to one image. A new image starts with the neutral values.
+    previewTimer.stop ();
+    editPanel->setFile (QFileInfo (path).fileName (), !actualImage.isNull () && movie == nullptr);
     updateStatus ();
 }
 
@@ -637,6 +652,14 @@ void MainUI::setupConnections ()
     connect (filmstrip, &Filmstrip::pathActivated, photoList, &PhotoList::setCurrentPath);
     connect (filmstrip, &Filmstrip::filesDropped, this, &MainUI::copyDroppedFiles);
     connect (ui->action_Lock_View, &QAction::toggled, this, &MainUI::lockViewToggled);
+    connect (ui->action_Edit_Panel, &QAction::toggled, this, &MainUI::editPanelToggled);
+    connect (editPanel, &EditPanel::adjustmentsChanged, &previewTimer, qOverload<> (&QTimer::start));
+    connect (&previewTimer, &QTimer::timeout, this, &MainUI::updatePreview);
+    connect (editPanel, &EditPanel::saveImageRequested, this, &MainUI::saveEditedImage);
+    connect (editPanel, &EditPanel::saveAdjustmentsRequested, this, &MainUI::saveAdjustments);
+    connect (editPanel, &EditPanel::loadLastRequested, this, &MainUI::loadLastAdjustments);
+    connect (editPanel, &EditPanel::loadFileRequested, this, &MainUI::loadAdjustmentsFile);
+    connect (editPanel, &EditPanel::renameRequested, this, &MainUI::renameCurrent);
 }
 
 void MainUI::setupIcons ()
@@ -656,6 +679,7 @@ void MainUI::setupIcons ()
     ui->action_Rotate_Right->setIcon (LXDG::findIcon ("object-rotate-right", ""));
     ui->action_Save_Rotation->setIcon (LXDG::findIcon ("document-save", ""));
     ui->action_Crop->setIcon (LXDG::findIcon ("transform-crop", ""));
+    ui->action_Edit_Panel->setIcon (LXDG::findIcon ("document-edit", "applications-graphics"));
     ui->action_Convert->setIcon (LXDG::findIcon ("document-export", "document-save-as"));
     ui->action_Filmstrip->setIcon (LXDG::findIcon ("view-list-icons", ""));
     ui->action_Metadata->setIcon (LXDG::findIcon ("document-properties", "dialog-information"));

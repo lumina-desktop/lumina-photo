@@ -68,7 +68,7 @@
     <addaction name="action_Rotate_Right"/>
     <addaction name="action_Save_Rotation"/>
     <addaction name="separator"/>
-    <addaction name="action_Crop"/>
+    <addaction name="action_Edit_Panel"/>
     <addaction name="action_Convert"/>
    </widget>
    <addaction name="menuFile"/>
@@ -316,6 +316,17 @@
    </property>
    <property name="shortcut">
     <string>C</string>
+   </property>
+  </action>
+  <action name="action_Edit_Panel">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>&amp;Edit Panel</string>
+   </property>
+   <property name="shortcut">
+    <string>E</string>
    </property>
   </action>
   <action name="action_Metadata">
