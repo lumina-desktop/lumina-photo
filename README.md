@@ -14,6 +14,7 @@
 - Open one image, then go through all the images in its directory.
 - Zoom, move, and rotate the image. Show the image in full screen.
 - Show a filmstrip of the directory. Sort the images by name, date, size, or type.
+- Change the directory in a directory tree at the left edge of the window.
 - Show a slideshow, or always show the newest image of the directory.
 - Crop an image: free form, square (1:1), or a display resolution.
 - Convert an image to a different format.
@@ -105,6 +106,7 @@ Alt and the wheel zooms in small steps, Ctrl and the wheel shows the next or pre
 | F11 | Full screen. Escape stops full screen. |
 | T | Filmstrip |
 | I | Metadata panel |
+| D | Directory tree |
 | K | Lock the zoom and the position for images of the same size |
 | R | Keep the file list up to date |
 | F5 | Slideshow |
@@ -118,14 +120,26 @@ Alt and the wheel zooms in small steps, Ctrl and the wheel shows the next or pre
 | Ctrl+P | Print |
 | Ctrl+Q | Exit |
 
+## Directory tree
+
+The D key, the tree button on the toolbar, or "Directory Tree" in the View menu moves the directory
+tree into the window from the left edge. The panel is hidden when the program starts.
+
+- The tree opens at the directory of the image that is shown, and that directory is selected.
+- A click on a directory opens it and shows its first image.
+- A click on the arrow of a directory shows or hides its subdirectories. The tree starts at `/`,
+  thus you can go up and down in the full file system.
+- Hidden directories are included.
+- If a directory has no images, a message in the status bar tells you.
+
 ## Edit panel
 
-The E key, the pencil button on the toolbar, or "Edit Panel" in the Edit menu moves the edit panel
+The E key, the pencil button on the toolbar, or "Edit Panel" in the View menu moves the edit panel
 into the window from the right edge. The panel is hidden when the program starts.
 
 | Control | Result |
 | --- | --- |
-| Rotate Left, Rotate Right, Save Rotation | The same functions as in the Edit menu |
+| Rotate Left, Rotate Right, Save Rotation | The same functions as in the View menu |
 | Crop | Starts or stops the crop. The C key does the same. |
 | Contrast, Brightness, Saturation | Change the full image |
 | Warmth | Color temperature. Right makes the image warmer (more red, less blue), left makes it cooler. |

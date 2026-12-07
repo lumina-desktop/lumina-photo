@@ -7,6 +7,7 @@
 #ifndef _LUMINA_PHOTO_MAIN_UI_H
 #define _LUMINA_PHOTO_MAIN_UI_H
 
+#include "DirectoryPanel.h"
 #include "EditPanel.h"
 #include "Filmstrip.h"
 #include "MetadataPanel.h"
@@ -119,6 +120,10 @@ private:
 
     MetadataPanel *metadataPanel;
 
+    // Directory tree at the left edge of the window. A click on a directory opens it.
+    DirectoryPanel *directoryPanel;
+    void updateDirectoryPanel (); // gives the panel the directory of the current image
+
     // "Open with": the applications registered for the mime type of the current file
     void setupOpenWithMenu ();
     QMenu *openWithMenu;
@@ -186,6 +191,8 @@ private slots:
     void cropModeChanged ();
     void updateCropSize ();
     void applyCrop ();
+    void directoryPanelToggled (bool enabled);
+    void directoryActivated (const QString &directoryPath);
     void editPanelToggled (bool enabled);
     void updatePreview (); // shows the image with or without the adjustments
     void saveEditedImage ();

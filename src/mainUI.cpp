@@ -72,6 +72,10 @@ MainUI::MainUI () : QMainWindow (), ui (new Ui::MainUI ())
     splitDockWidget (metadataPanel, editPanel, Qt::Horizontal);
     editPanel->hide ();
     editPanel->setToolActions ({ ui->action_Rotate_Left, ui->action_Rotate_Right, ui->action_Save_Rotation, ui->action_Crop });
+    // The directory panel is at the left edge of the window. It always starts hidden.
+    directoryPanel = new DirectoryPanel (this);
+    addDockWidget (Qt::LeftDockWidgetArea, directoryPanel);
+    directoryPanel->hide ();
     previewTimer.setSingleShot (true);
     previewTimer.setInterval (30);
 
@@ -100,8 +104,9 @@ void MainUI::setupOpenWithMenu ()
     ui->toolBar->addAction (openWithMenu->menuAction ());
     QToolButton *button = qobject_cast<QToolButton *> (ui->toolBar->widgetForAction (openWithMenu->menuAction ()));
     if (button != nullptr) { button->setPopupMode (QToolButton::InstantPopup); }
-    // The toggle of the edit panel is the next button
+    // The toggles of the edit panel and of the directory panel are the next buttons
     ui->toolBar->addAction (ui->action_Edit_Panel);
+    ui->toolBar->addAction (ui->action_Directory_Tree);
 
     // The list depends on the type of the current file, so it is built each time the menu opens
     connect (openWithMenu, &QMenu::aboutToShow, this, &MainUI::fillOpenWithMenu);
@@ -160,6 +165,30 @@ void MainUI::metadataToggled (bool enabled)
 {
     settings->setValue ("metadata-visible", enabled);
     metadataPanel->setVisible (enabled && !isFullScreen ());
+}
+
+void MainUI::directoryPanelToggled (bool enabled)
+{
+    // In full screen the panel stays hidden. It returns when full screen is left.
+    updateDirectoryPanel ();
+    directoryPanel->slide (enabled && !isFullScreen (), true);
+}
+
+void MainUI::directoryActivated (const QString &directoryPath)
+{
+    // Latest image mode shows the newest image of the new directory
+    openDirectory (directoryPath);
+    if (photoList->count () == 0)
+    {
+        statusBar ()->showMessage (tr ("No images in %1").arg (QDir::toNativeSeparators (directoryPath)), 5000);
+    }
+}
+
+void MainUI::updateDirectoryPanel ()
+{
+    // The directory of the current image. Without an image, the open directory.
+    const QString path = photoList->currentPath ();
+    directoryPanel->setDirectory (path.isEmpty () ? photoList->directory () : QFileInfo (path).absolutePath ());
 }
 
 void MainUI::setupSortMenu ()
@@ -238,6 +267,7 @@ void MainUI::listChanged ()
 {
     filmstrip->setPaths (photoList->paths ());
     filmstrip->setCurrentPath (photoList->currentPath ());
+    updateDirectoryPanel ();
     updateStatus ();
     // Both need a directory. An explicit list of files has none.
     ui->action_Refresh->setEnabled (photoList->hasDirectory ());
@@ -385,6 +415,7 @@ void MainUI::fullScreenToggled (bool enabled)
     filmstrip->setVisible (!enabled && ui->action_Filmstrip->isChecked ());
     metadataPanel->setVisible (!enabled && ui->action_Metadata->isChecked ());
     editPanel->slide (!enabled && ui->action_Edit_Panel->isChecked (), false);
+    directoryPanel->slide (!enabled && ui->action_Directory_Tree->isChecked (), false);
     // A crop needs its bar, so entering full screen ends it
     if (enabled) { ui->action_Crop->setChecked (false); }
 }
@@ -576,6 +607,7 @@ void MainUI::showCurrent (const QString &path)
     // The adjustments belong to one image. A new image starts with the neutral values.
     previewTimer.stop ();
     editPanel->setFile (QFileInfo (path).fileName (), !actualImage.isNull () && movie == nullptr);
+    updateDirectoryPanel ();
     updateStatus ();
 }
 
@@ -653,6 +685,8 @@ void MainUI::setupConnections ()
     connect (filmstrip, &Filmstrip::filesDropped, this, &MainUI::copyDroppedFiles);
     connect (ui->action_Lock_View, &QAction::toggled, this, &MainUI::lockViewToggled);
     connect (ui->action_Edit_Panel, &QAction::toggled, this, &MainUI::editPanelToggled);
+    connect (ui->action_Directory_Tree, &QAction::toggled, this, &MainUI::directoryPanelToggled);
+    connect (directoryPanel, &DirectoryPanel::directoryActivated, this, &MainUI::directoryActivated);
     connect (editPanel, &EditPanel::adjustmentsChanged, &previewTimer, qOverload<> (&QTimer::start));
     connect (&previewTimer, &QTimer::timeout, this, &MainUI::updatePreview);
     connect (editPanel, &EditPanel::saveImageRequested, this, &MainUI::saveEditedImage);
@@ -680,6 +714,7 @@ void MainUI::setupIcons ()
     ui->action_Save_Rotation->setIcon (LXDG::findIcon ("document-save", ""));
     ui->action_Crop->setIcon (LXDG::findIcon ("transform-crop", ""));
     ui->action_Edit_Panel->setIcon (LXDG::findIcon ("document-edit", "applications-graphics"));
+    ui->action_Directory_Tree->setIcon (LXDG::findIcon ("view-list-tree", "folder"));
     ui->action_Convert->setIcon (LXDG::findIcon ("document-export", "document-save-as"));
     ui->action_Filmstrip->setIcon (LXDG::findIcon ("view-list-icons", ""));
     ui->action_Metadata->setIcon (LXDG::findIcon ("document-properties", "dialog-information"));

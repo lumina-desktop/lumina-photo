@@ -36,6 +36,7 @@
     <addaction name="separator"/>
     <addaction name="action_Open"/>
     <addaction name="action_Save_as"/>
+    <addaction name="action_Convert"/>
     <addaction name="action_Print"/>
     <addaction name="separator"/>
     <addaction name="action_Settings"/>
@@ -54,25 +55,19 @@
     <addaction name="separator"/>
     <addaction name="action_Filmstrip"/>
     <addaction name="action_Metadata"/>
+    <addaction name="action_Directory_Tree"/>
+    <addaction name="action_Edit_Panel"/>
     <addaction name="action_Full_Screen"/>
+    <addaction name="separator"/>
+    <addaction name="action_Rotate_Left"/>
+    <addaction name="action_Rotate_Right"/>
+    <addaction name="action_Save_Rotation"/>
     <addaction name="separator"/>
     <addaction name="action_Refresh"/>
     <addaction name="action_Slideshow"/>
     <addaction name="action_Latest_Image"/>
    </widget>
-   <widget class="QMenu" name="menuEdit">
-    <property name="title">
-     <string>&amp;Edit</string>
-    </property>
-    <addaction name="action_Rotate_Left"/>
-    <addaction name="action_Rotate_Right"/>
-    <addaction name="action_Save_Rotation"/>
-    <addaction name="separator"/>
-    <addaction name="action_Edit_Panel"/>
-    <addaction name="action_Convert"/>
-   </widget>
    <addaction name="menuFile"/>
-   <addaction name="menuEdit"/>
    <addaction name="menuView"/>
   </widget>
   <widget class="QToolBar" name="toolBar">
@@ -277,7 +272,7 @@
   </action>
   <action name="action_Rotate_Left">
    <property name="text">
-    <string>Rotate &amp;Left</string>
+    <string>Rotate Lef&amp;t</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Left</string>
@@ -285,7 +280,7 @@
   </action>
   <action name="action_Rotate_Right">
    <property name="text">
-    <string>Rotate &amp;Right</string>
+    <string>Rotate Ri&amp;ght</string>
    </property>
    <property name="shortcut">
     <string>Ctrl+Right</string>
@@ -296,7 +291,7 @@
     <bool>false</bool>
    </property>
    <property name="text">
-    <string>&amp;Save Rotation...</string>
+    <string>Sa&amp;ve Rotation...</string>
    </property>
   </action>
   <action name="action_Convert">
@@ -327,6 +322,20 @@
    </property>
    <property name="shortcut">
     <string>E</string>
+   </property>
+  </action>
+  <action name="action_Directory_Tree">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Dire&amp;ctory Tree</string>
+   </property>
+   <property name="toolTip">
+    <string>Show the directory tree to change the directory</string>
+   </property>
+   <property name="shortcut">
+    <string>D</string>
    </property>
   </action>
   <action name="action_Metadata">

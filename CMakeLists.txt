@@ -91,6 +91,7 @@ add_executable(lumina-photo
 	src/mainUIEdit.cpp
 	src/mainUIAdjust.cpp
 	src/ConvertDialog.cpp
+	src/DirectoryPanel.cpp
 	src/EditPanel.cpp
 	src/Filmstrip.cpp
 	src/ImageAdjust.cpp
