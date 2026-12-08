@@ -7,6 +7,7 @@
 #include "EditPanel.h"
 
 #include <QGridLayout>
+#include <QMainWindow>
 #include <QPushButton>
 #include <QStyle>
 #include <QToolButton>
@@ -99,7 +100,7 @@ EditPanel::EditPanel (QWidget *parent) : QDockWidget (tr ("Edit"), parent)
     slideAnimation.setDuration (200);
     slideAnimation.setEasingCurve (QEasingCurve::OutCubic);
     connect (&slideAnimation, &QVariantAnimation::valueChanged, this, [this] (const QVariant &value) {
-        scrollArea->setFixedWidth (value.toInt ());
+        setPanelWidth (value.toInt ());
     });
     connect (&slideAnimation, &QVariantAnimation::finished, this, [this] () {
         if (scrollArea->width () == 0) { hide (); }
@@ -196,8 +197,11 @@ void EditPanel::slide (bool visible, bool animated)
     slideAnimation.stop ();
     if (!animated)
     {
-        scrollArea->setFixedWidth (visible ? panelWidth : 0);
-        setVisible (visible);
+        // The main window accepts a width only while the panel is shown. Thus the panel is
+        // shown before it gets its width, and it gets the width 0 before it is hidden.
+        if (visible) { show (); }
+        setPanelWidth (visible ? panelWidth : 0);
+        if (!visible) { hide (); }
         return;
     }
     // A move that was stopped continues from the width that the panel has now
@@ -206,6 +210,16 @@ void EditPanel::slide (bool visible, bool animated)
     slideAnimation.setStartValue (startWidth);
     slideAnimation.setEndValue (visible ? panelWidth : 0);
     slideAnimation.start ();
+}
+
+void EditPanel::setPanelWidth (int width)
+{
+    scrollArea->setFixedWidth (width);
+    // The main window keeps a size for each dock widget. That size is 0 from the time the panel
+    // was shown. If it stays 0, the main window gives the space of this panel to the metadata
+    // panel. Thus the main window must get the new width too.
+    QMainWindow *window = qobject_cast<QMainWindow *> (parentWidget ());
+    if (window != nullptr && !isHidden ()) { window->resizeDocks ({ this }, { width }, Qt::Horizontal); }
 }
 
 void EditPanel::controlChanged ()

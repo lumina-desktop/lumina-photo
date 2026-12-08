@@ -66,6 +66,7 @@ class EditPanel : public QDockWidget
     };
     void showValues (const Adjustments &values); // sets the controls, emits nothing
     void updateRows ();                          // value texts and the enabled state of the sliders
+    void setPanelWidth (int width);              // sets the width of the panel and of its dock area
 
     const int sliderSteps = 200;
     const int panelWidth = 300;

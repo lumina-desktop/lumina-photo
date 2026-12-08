@@ -107,6 +107,8 @@ void MainUI::setupOpenWithMenu ()
     // The toggles of the edit panel and of the directory panel are the next buttons
     ui->toolBar->addAction (ui->action_Edit_Panel);
     ui->toolBar->addAction (ui->action_Directory_Tree);
+    ui->toolBar->addAction (ui->action_Filmstrip);
+    ui->toolBar->addAction (ui->action_Metadata);
 
     // The list depends on the type of the current file, so it is built each time the menu opens
     connect (openWithMenu, &QMenu::aboutToShow, this, &MainUI::fillOpenWithMenu);
